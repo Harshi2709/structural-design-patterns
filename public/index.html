@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structural Design Patterns Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏗️ Structural Design Patterns</h1>
+                <p class="subtitle">Interactive Demo: Adapter & Decorator Patterns</p>
+            </div>
+        </header>
+
+        <!-- Pattern Info Cards -->
+        <div class="info-section">
+            <div class="info-card adapter-card">
+                <div class="card-icon">📦</div>
+                <h3>Adapter Pattern</h3>
+                <p>Wraps external weather API with incompatible interface and transforms data format</p>
+            </div>
+            <div class="info-card decorator-card">
+                <div class="card-icon">🎨</div>
+                <h3>Decorator Pattern</h3>
+                <p>Adds authentication layer to API handlers without modifying original code</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Request Panel -->
+            <div class="panel request-panel">
+                <h2>🌤️ Weather Request</h2>
+                
+                <div class="form-group">
+                    <label for="city-select">Select City</label>
+                    <select id="city-select" class="input-field">
+                        <option value="london">London, UK</option>
+                        <option value="newyork">New York, USA</option>
+                        <option value="tokyo">Tokyo, Japan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="token-select">Authentication Token</label>
+                    <select id="token-select" class="input-field">
+                        <option value="">No Token (Unauthorized)</option>
+                        <option value="secret-token-123">secret-token-123 ✓</option>
+                        <option value="admin-token-456">admin-token-456 ✓</option>
+                        <option value="user-token-789">user-token-789 ✓</option>
+                        <option value="invalid-token">invalid-token ✗</option>
+                    </select>
+                </div>
+
+                <button id="fetch-weather-btn" class="btn btn-primary">
+                    <span class="btn-icon">🚀</span>
+                    Fetch Weather
+                </button>
+
+                <div class="request-info">
+                    <h4>Request Details</h4>
+                    <pre id="request-preview" class="code-block"></pre>
+                </div>
+            </div>
+
+            <!-- Response Panel -->
+            <div class="panel response-panel">
+                <h2>📡 API Response</h2>
+                
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Processing request...</p>
+                </div>
+
+                <div id="response-container" class="response-container hidden">
+                    <div class="status-badge" id="status-badge"></div>
+                    
+                    <div id="weather-display" class="weather-display hidden">
+                        <div class="weather-icon" id="weather-icon">☀️</div>
+                        <div class="weather-info">
+                            <h3 id="city-name">--</h3>
+                            <div class="temperature" id="temperature">--°C</div>
+                            <div class="condition" id="condition">--</div>
+                            <div class="humidity">💧 Humidity: <span id="humidity">--</span>%</div>
+                            <div class="timestamp">🕐 Updated: <span id="timestamp">--</span></div>
+                        </div>
+                    </div>
+
+                    <div id="error-display" class="error-display hidden">
+                        <div class="error-icon">⚠️</div>
+                        <h3>Request Failed</h3>
+                        <p id="error-message">--</p>
+                    </div>
+
+                    <div class="response-raw">
+                        <h4>Raw Response</h4>
+                        <pre id="response-preview" class="code-block"></pre>
+                    </div>
+                </div>
+
+                <div id="initial-message" class="initial-message">
+                    <div class="message-icon">👆</div>
+                    <p>Select a city and token, then click "Fetch Weather" to see the patterns in action!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pattern Flow Visualization -->
+        <div class="flow-section">
+            <h2>🔄 Request Flow</h2>
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Client Request</h4>
+                        <p>User requests weather data</p>
+                    </div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step decorator-highlight">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Decorator</h4>
+                        <p>Validates authentication token</p>
+                    </div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Handler</h4>
+                        <p>Processes the request</p>
+                    </div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step adapter-highlight">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Adapter</h4>
+                        <p>Transforms external API format</p>
+                    </div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Response</h4>
+                        <p>Returns formatted data</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with TypeScript • Demonstrating SOLID Principles</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
